@@ -5,6 +5,24 @@
 //   - ใส่ <EquipmentList items={items} />
 //   - แสดงบรรทัดสรุป "มีอุปกรณ์ 4 รายการ · ว่าง 2" นับที่ว่างด้วย listAvailable(items)
 //
+import { useState } from "react";
+import { EquipmentList } from "./components/EquipmentList";
+import { loadItems } from "./data/store"; 
+const items = loadItems();
+
+<EquipmentList items={items} />
+
+function Counter() {
+  let count = 0;
+  const [counter,setCounter] = useState(0)
+  return (
+  <div>
+    <h1>Count : {counter}</h1>
+    <button onClick={() => setCounter(counter+1)} >Increment</button>
+  </div>
+  );
+}
+
 // CP2 ยืม คืน ลบ
 //   - เปลี่ยน items เป็น useState<Equipment[]>(loadItems)
 //   - เขียน handleBorrow, handleReturn, handleRemove
@@ -28,7 +46,8 @@
 export default function App() {
   return (
     <main>
-      <h1>ระบบยืม-คืนอุปกรณ์</h1>
-    </main>
+      <EquipmentList items = {items} />
+      <Counter/>
+      </main>
   );
 }
